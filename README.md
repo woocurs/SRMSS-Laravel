@@ -26,7 +26,7 @@ SRMSS is a Laravel 12 coursework application for public transport depots. It use
 
 Requirements:
 
-- PHP 8.3+
+- PHP 8.2+
 - Composer
 - MySQL 8+
 - Node.js 20+
@@ -41,7 +41,19 @@ php artisan migrate --seed
 php artisan serve
 ```
 
-Configure `.env` for MySQL:
+By default the project uses SQLite:
+
+```env
+DB_CONNECTION=sqlite
+```
+
+The SQLite database file is:
+
+```text
+database/database.sqlite
+```
+
+To use MySQL instead, configure `.env` like this:
 
 ```env
 DB_CONNECTION=mysql
@@ -89,7 +101,7 @@ Included examples:
 
 ## Suggested Git Commit Plan
 
-1. Scaffold Laravel 12 project and configure PHP 8.3 target.
+1. Scaffold Laravel 12 project and configure PHP 8.2+ target.
 2. Add SRMSS database migrations and Eloquent relationships.
 3. Add authentication, RBAC middleware, and authorization gates.
 4. Add CRUD controllers, validation requests, and conflict service.
